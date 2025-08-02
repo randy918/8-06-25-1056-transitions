@@ -100,14 +100,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function getVividHSL2() {
-        const h = h1 + 180;
-        if (h > 360) {
-            h = h - 360;
-        }
-        const s = s1;
-        const l = l1;
-        const h3Test = `hsl(${h}, ${s}%, ${l}%)`;
-        console.log(h3Test);
+        h1 = (h1 + 180) % 360;
+                const h3Test = `hsl(${h1}, ${s1}%, ${l1}%)`;
+
+        console.log(h1);
         const h1Elements2 = document.querySelectorAll(".h3Test");
         h1Elements2.forEach((h2) => {
             h2.style.backgroundColor = h3Test;

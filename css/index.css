@@ -1,8 +1,3 @@
-body {
-  margin: 0;
-  display: inline-block;
-}
-
 .reload-button {
   position: fixed; /* Sticks to the viewport */
   top: var(--distance-m);

@@ -96,18 +96,18 @@
 }
 
 body {
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden; /* Prevents horizontal scrollbar */
   position: relative; /* Required for positioning the pseudo-element */
 }
 
 /* This pseudo-element will hold and animate our gradient */
 body.animated-gradient::before {
   content: "";
-  position: absolute;
-  width: 150vmax;
-  height: 150vmax;
+  position: fixed;
+  width: 200vmax; /* Increased size for a larger safety margin */
+  height: 200vmax; /* Increased size for a larger safety margin */
   top: 50%;
   left: 50%;
   z-index: -1; /* Place it behind all other content */
