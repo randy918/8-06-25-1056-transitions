@@ -206,17 +206,16 @@ function getMonth() {
 
 function getYear00() {
     const today = new Date();
-    const codeYear = today.getYear() - 100;
+    const codeYear = today.getFullYear() % 100;
     if (codeYear < 10) {
-        codeMYear = "0" + codeYear;
+        return "0" + codeYear;
     }
-    return codeYear;
+    return String(codeYear);
 }
 
 export function getYear() {
     const today = new Date();
-    const codeYear = today.getYear() + 1900;
-    return codeYear;
+    return today.getFullYear();
 }
 
 function t() {

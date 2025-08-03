@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const h1Elements2 = document.querySelectorAll(".h2Test");
         h1Elements2.forEach((h2) => {
             h2.style.backgroundColor = h2Test;
-            h2.textContent = h2Test;
+            
         });
         return h2Test;
         // if (isTooGray(r1, g1, b1)) {

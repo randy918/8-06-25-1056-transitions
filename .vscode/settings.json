@@ -56,72 +56,87 @@
         }
     ],
     "better-comments.tags": [
+
+
+
         
                 
+       
+        {
+            "tag": "_",
+            "color": "#fff",
+            "strikethrough": false,
+            "underline": false,
+            "backgroundColor": "#FF2D00",
+            "bold": false,
+            "italic": false
+        },
+       
         {
             "tag": "!",
-            "color": "#FF2D00",
+            "color": "#fff600",
             "strikethrough": false,
             "underline": false,
-            "backgroundColor": "transparent",
-            "bold": false,
+            "backgroundColor": "#FF2D00",
+            "bold": true,
             "italic": false
         },
         {
+            "tag": "~",
+            "color": "#ffffff",
+            "strikethrough": false,
+            "underline": false,
+            "backgroundColor": "#a60606",
+            "bold": false,
+            "italic": false
+        },
+          {
             "tag": "?",
-            "color": "#3498DB",
+            "color": "#ffffff",
             "strikethrough": false,
             "underline": false,
-            "backgroundColor": "transparent",
+            "backgroundColor": "#006df3",
             "bold": false,
             "italic": false
         },
         {
-            "tag": "//",
-            "color": "#474747",
+            "tag": ">",
+            "color": "#000000",
+            "strikethrough": false,
+            "underline": false,
+            "backgroundColor": "#ff8000",
+            "bold": true,
+            "italic": false
+        },
+          {
+            "tag": "<",
+            "color": "#ffffff",
+            "strikethrough": false,
+            "underline": false,
+            "backgroundColor": "#822cce",
+            "bold": false,
+            "italic": false
+        },
+
+        {
+            "tag": "^",
+            "color": "#ffffff",
+            "strikethrough": false,
+            "underline": false,
+            "backgroundColor": "#e8338d",
+            "bold": false,
+            "italic": false
+        },
+        {
+            "tag": "$",
+            "color": "#000",
             "strikethrough": true,
             "underline": false,
-            "backgroundColor": "transparent",
-            "bold": false,
-            "italic": false
-        },
-        {
-            "tag": "todo",
-            "color": "#FF8C00",
-            "strikethrough": false,
-            "underline": false,
-            "backgroundColor": "transparent",
-            "bold": false,
-            "italic": false
-        },
-        {
-            "tag": "todo",
-            "color": "#2ed69d",
-            "strikethrough": false,
-            "underline": false,
-            "backgroundColor": "transparent",
+            "backgroundColor": "#fff600",
             "bold": false,
             "italic": false
         },
     
-        {
-            "tag": "^",
-            "color": "#e8338d",
-            "strikethrough": false,
-            "underline": false,
-            "backgroundColor": "transparent",
-            "bold": false,
-            "italic": false
-        },
-        {
-            "tag": "<",
-            "color": "#822cce",
-            "strikethrough": false,
-            "underline": false,
-            "backgroundColor": "transparent",
-            "bold": false,
-            "italic": false
-        },
         {
             "tag": "*",
             "color": "#000",
@@ -129,6 +144,24 @@
             "underline": false,
             "backgroundColor": "transparent",
             "bold": false,
+            "italic": false
+        },
+        {
+            "tag": "$",
+            "color": "#000",
+            "strikethrough": false,
+            "underline": false,
+            "backgroundColor": "transparent",
+            "bold": false,
+            "italic": false
+        },
+        {
+            "tag": "-",
+            "color": "#fff",
+            "strikethrough": false,
+            "underline": false,
+            "backgroundColor": "#000",
+            "bold": true,
             "italic": false
         },
     ]
