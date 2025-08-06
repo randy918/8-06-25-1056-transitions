@@ -277,6 +277,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
     }
+    
     //<?       SCREEN USE_____________________________
     //<        TEST67 BRIGHT__________________________
 
@@ -303,6 +304,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     //<        TEST h1Dark______________________
 
-    const mycolor5 = new Color("h1Dark", "contrast", 1);
-    mycolor3.darker();
+    const mycolor5 = new Color("h1Dark", "both", 1);
+    mycolor5.vividMulti();
 });
