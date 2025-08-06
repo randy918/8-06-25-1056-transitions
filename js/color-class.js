@@ -233,19 +233,34 @@ document.addEventListener("DOMContentLoaded", function () {
             this.assignCSSHTML();
             return this.rgbColorCSS;
         }
+        //<        TEST67 DARKER_______________
 
-        //<        TEST68 VIVID___________________________
-
-        vivid() {
-            this.hHSL = random(0, 360);
-            this.sHSL = random(80, 100);
-            this.lHSL = random(40, 60);
-
-            this.hslToRGB();
-            this.assignRGBWords();
+        darker() {
+        this.hHSL = random(0, 360);
+        this.sHSL = random(80, 100);
+        this.lHSL = random(20, 40);
+            this.assignHSLWords();
             this.assignCSSHTML();
-            return this.rgbColorCSS;
-        }
+            return this.hslColorCSS;
+        // const h1Dark = `hsl(${h}, ${s}%, ${l}%)`;
+        // console.log(h1Dark);
+        // const h1Elements5 = document.querySelectorAll(".h1Dark");
+        // h1Elements5.forEach((h2) => {
+        //     h2.style.color = h1Dark;
+    }
+    
+    //<        TEST68 VIVID___________________________
+
+    vivid() {
+        this.hHSL = random(0, 360);
+        this.sHSL = random(80, 100);
+        this.lHSL = random(40, 60);
+
+        this.hslToRGB();
+        this.assignRGBWords();
+        this.assignCSSHTML();
+        return this.rgbColorCSS;
+    }
 
         //<        TEST69 VIVID TO EACH_________________
 
@@ -284,4 +299,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const mycolor3 = new Color("test69", "contrast");
     mycolor3.vividMulti();
+
+
+    //<        TEST h1Dark______________________
+
+    const mycolor5 = new Color("h1Dark", "contrast", 1);
+    mycolor3.darker();
 });
