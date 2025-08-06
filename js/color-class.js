@@ -1,37 +1,14 @@
-//_        ALERT
-//!        ALERT
-//~        ALERT
-//?        NOTICE
-//>        NOTICE
-//<        NOTICE
-//^        NOTICE
-//$        NOTICE
-//-        NOTICE
-//* ████████████████████████████████████  ISOLATE
-//^        SPINNER
+//_        ALERT________________________________
+//!        ALERT________________________________
+//~        ALERT________________________________
+//?        NOTICE________________________________
+//>        NOTICE________________________________
+//<        NOTICE________________________________
+//^        NOTICE________________________________
+//$        NOTICE________________________________
+//-        NOTICE________________________________
 
-window.addEventListener("load", function () {
-    const loader = document.querySelector(".loader-wrapper");
-    const content = document.querySelector(".content");
-
-    // Start the fade-out by setting opacity to 0
-    loader.style.opacity = "0";
-
-    // Listen for the end of the transition
-    loader.addEventListener(
-        "transitionend",
-        function () {
-            // Hide the loader completely after the transition finishes
-            loader.style.display = "none";
-        },
-        { once: true }
-    ); // Use { once: true } to automatically remove the listener
-
-    // Show the main content
-    content.style.display = "block";
-});
-
-//?        RANDOM
+//?        RANDOM_________________________________
 
 document.addEventListener("DOMContentLoaded", function () {
     function random(min, max) {
@@ -45,10 +22,10 @@ document.addEventListener("DOMContentLoaded", function () {
         return randomNumber;
     }
 
-    //<        COLOR CLASS
+    //<        COLOR CLASS_________________________
 
     class Color {
-        constructor(name, kind, amt) {
+        constructor(name, kind, amt = 1) {
             this.name = name;
             this.kind = kind;
             this.amt = amt;
@@ -58,16 +35,19 @@ document.addEventListener("DOMContentLoaded", function () {
             this.hHSL = 0;
             this.sHSL = 0;
             this.lHSL = 0;
-            this.hHSB = 0;
-            this.sHSB = 0;
-            this.bHSB = 0;
+            this.hHSV = 0;
+            this.sHSV = 0;
+            this.bHSV = 0;
             this.rgbColorCSS = "";
             this.hslColorCSS = "";
             this.hsbColorCSS = "";
             this.elements = null;
+            this.rRGBArray = [];
+            this.gRGBArray = [];
+            this.bRGBArray = [];
         }
 
-        //^        SERVING METHODS
+        //^        SERVING METHODS________________________
 
         assignRGBWords() {
             this.rgbColorCSS = `rgb(${this.rRGB}, ${this.gRGB}, ${this.bRGB})`;
@@ -79,6 +59,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         assignCSSHTML() {
             this.elements = document.querySelectorAll(`.${this.name}`);
+
+            if (this.elements.length === 0) {
+                console.warn(
+                    `Color class: No elements found with class ".${this.name}".`
+                );
+                return; // Exit if no elements to style
+            }
 
             switch (this.kind) {
                 case "both":
@@ -122,7 +109,6 @@ document.addEventListener("DOMContentLoaded", function () {
             let r = this.rRGB / 255;
             let g = this.gRGB / 255;
             let b = this.bRGB / 255;
-            console.log(g);
 
             const max = Math.max(r, g, b);
             const min = Math.min(r, g, b);
@@ -187,8 +173,57 @@ document.addEventListener("DOMContentLoaded", function () {
             this.rRGB = Math.round(r * 255);
             this.gRGB = Math.round(g * 255);
             this.bRGB = Math.round(b * 255);
+            this.assignRGBWords();
         }
-        //^        MAIN METHODS
+
+        hsvToRGB() {
+            let h = this.hHSV;
+            let s = this.sHSV / 100;
+            let v = this.bHSV / 100;
+            let r, g, b;
+
+            // The formula for conversion
+            let i = Math.floor(h / 60);
+            let f = h / 60 - i;
+            let p = v * (1 - s);
+            let q = v * (1 - f * s);
+            let t = v * (1 - (1 - f) * s);
+
+            switch (i % 6) {
+                case 0:
+                    (r = v), (g = t), (b = p);
+                    break;
+                case 1:
+                    (r = q), (g = v), (b = p);
+                    break;
+                case 2:
+                    (r = p), (g = v), (b = t);
+                    break;
+                case 3:
+                    (r = p), (g = q), (b = v);
+                    break;
+                case 4:
+                    (r = t), (g = p), (b = v);
+                    break;
+                case 5:
+                    (r = v), (g = p), (b = q);
+                    break;
+            }
+
+            // If saturation is 0, the color is a shade of grey
+            if (s === 0) {
+                r = g = b = v;
+            }
+
+            // Set the RGB properties on the instance
+            this.rRGB = Math.round(r * 255);
+            this.gRGB = Math.round(g * 255);
+            this.bRGB = Math.round(b * 255);
+            this.assignRGBWords();
+        }
+
+        //^        MAIN METHODS___________________________
+        //<        TEST67 BRIGHT_______________
 
         bright() {
             this.rRGB = random(86, 255);
@@ -199,37 +234,54 @@ document.addEventListener("DOMContentLoaded", function () {
             return this.rgbColorCSS;
         }
 
+        //<        TEST68 VIVID___________________________
+
         vivid() {
             this.hHSL = random(0, 360);
             this.sHSL = random(80, 100);
-            this.lHSL = random(40, 60); // Use a good range for vividness
+            this.lHSL = random(40, 60);
 
-            this.hslToRGB(); // Convert the new HSL to RGB
-            this.assignRGBWords(); // Create the `rgb(...)` string
-            this.assignCSSHTML(); // Apply the color to the DOM element
+            this.hslToRGB();
+            this.assignRGBWords();
+            this.assignCSSHTML();
             return this.rgbColorCSS;
         }
+
+        //<        TEST69 VIVID TO EACH_________________
 
         vividMulti() {
+
+            for (let i = 0; i < this.amt; i++) {
             this.hHSL = random(0, 360);
             this.sHSL = random(80, 100);
-            this.lHSL = random(40, 60); // Use a good range for vividness
+            this.lHSL = random(40, 60);
 
-            this.hslToRGB(); // Convert the new HSL to RGB
-            this.assignRGBWords(); // Create the `rgb(...)` string
-            this.assignCSSHTML(); // Apply the color to the DOM element
-            return this.rgbColorCSS;
+            this.hslToRGB();
+            this.assignRGBWords();
+            this.assignCSSHTML();
         }
     }
+    }
+    //<?       SCREEN USE_____________________________
+    //<        TEST67 BRIGHT__________________________
 
-    //<        USAGE EXAMPLES
-
-    // "text" or "background" "contrast" or "both"
+    // "text" "background" "contrast" or "both"
     const mycolor = new Color("test67", "contrast", 1);
     mycolor.bright();
-    
+
+    //<        TEST68 VIVID____________________________
 
     const mycolor2 = new Color("test68", "contrast", 1);
-    mycolor2.bright();
+    mycolor2.vivid();
     // console.log(mycolor.vivid());
+
+    //<        TEST70 VIVID____________________________
+
+    const mycolor4 = new Color("test70", "contrast", 1);
+    mycolor4.vivid();
+
+    //<        TEST69 MULTI VIVID______________________
+
+    const mycolor3 = new Color("test69", "contrast");
+    mycolor3.vividMulti();
 });

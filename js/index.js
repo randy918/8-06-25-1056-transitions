@@ -3,6 +3,18 @@ import _ from "https://cdn.jsdelivr.net/npm/underscore@1.13.6/modules/index-all.
 document.addEventListener("DOMContentLoaded", function () {
   // Your code here
 
+  //>  ████████████████████████████████████  SPINNER
+  const loader = document.querySelector(".loader-wrapper");
+  const content = document.querySelector(".content");
+
+  // Show content and start fading out loader
+  content.style.display = "block";
+  loader.style.opacity = "0";
+  // Hide loader completely after fade-out transition so it can't be interacted with
+  loader.addEventListener("transitionend", () => {
+    loader.style.display = "none";
+  });
+
   document.body.style.backgroundColor = "green";
 
   //>  ███████████████ OPEN WEATHER API d1a7fcdb2d6f38c6b216b37322444de9
@@ -35,9 +47,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const rrr1 = r(86, 255);
     const ggg1 = r(86, 255);
     const bbb1 = r(86, 255);
-    const rrr2 = r(86, 255);
-    const ggg2 = r(86, 255);
-    const bbb2 = r(86, 255);
+    const rrr2 = r(46, 200);
+    const ggg2 = r(46, 200);
+    const bbb2 = r(46, 200);
     const rgbColor1 = `rgb(${rrr1}, ${ggg1}, ${bbb1})`;
     const rgbColor2 = `rgb(${rrr2}, ${ggg2}, ${bbb2})`;
     return [rgbColor1, rgbColor2];
