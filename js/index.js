@@ -188,11 +188,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const randomIndex = r(0, shutterstockImages.length - 1);
     const randomImage = shutterstockImages[randomIndex];
     
-    // Set the image source
+    // Generate random position for the 200% closeup
+    const randomX = r(0, 100); // Random X position from 0% to 100%
+    const randomY = r(0, 100); // Random Y position from 0% to 100%
+    
+    // Set the image source and random position
     const imageElement = document.getElementById('random-shutterstock-image');
     if (imageElement) {
       imageElement.src = `img/${randomImage}`;
       imageElement.alt = `Random Shutterstock Image: ${randomImage}`;
+      imageElement.style.objectPosition = `${randomX}% ${randomY}%`;
     }
   }
 

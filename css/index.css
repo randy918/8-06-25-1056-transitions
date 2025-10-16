@@ -129,18 +129,29 @@
 }
 
 /* Random Shutterstock Image Styles */
-.random-image {
+.random-image-container {
   width: 90vw;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
   border-radius: 20px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   margin: var(--distance-l) auto;
   display: block;
-  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease-in-out;
 }
 
-.random-image:hover {
-  transform: scale(1.02);
+.random-image {
+  width: 200%;
+  height: 200%;
+  object-fit: cover;
+  object-position: center center; /* Will be randomized by JavaScript */
+  transition: transform 0.3s ease-in-out;
+}
+
+.random-image-container:hover {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.random-image-container:hover .random-image {
+  transform: scale(1.02);
 }/*# sourceMappingURL=index.css.map */
