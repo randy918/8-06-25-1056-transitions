@@ -282,27 +282,31 @@ document.addEventListener("DOMContentLoaded", function () {
     //<        TEST67 BRIGHT__________________________
 
     // "content" "color" "background" "contrast" or "both"
-    const mycolor = new Color("test67", "contrast", 1);
-    mycolor.bright();
+    // const mycolor = new Color("test67", "contrast", 1);
+    // mycolor.bright();
 
     //<        TEST68 VIVID____________________________
 
-    const mycolor2 = new Color("test68", "contrast", 1);
-    mycolor2.vivid();
+    // const mycolor2 = new Color("test68", "contrast", 1);
+    // mycolor2.vivid();
     // console.log(mycolor.vivid());
 
     //<        TEST70 VIVID____________________________
 
-    const mycolor4 = new Color("test70", "contrast", 1);
-    mycolor4.vivid();
+    // const mycolor4 = new Color("test70", "contrast", 1);
+    // mycolor4.vivid();
 
     //<        TEST69 MULTI VIVID______________________
 
-    const mycolor3 = new Color("test69", "contrast", 1);
-    mycolor3.vividMulti();
+    // const mycolor3 = new Color("test69", "contrast", 1);
+    // mycolor3.vividMulti();
 
     //<        TEST h1Dark______________________
 
-    const mycolor5 = new Color("h1Dark", "text", 1);
-    mycolor5.darker();
+    // Generate the dark color
+    const h1DarkColorInstance = new Color("h1Dark", "text", 1);
+    const darkColorValue = h1DarkColorInstance.darker();
+
+    // Set it as a CSS variable on the root element
+    document.documentElement.style.setProperty('--h1-dark-color', darkColorValue);
 });

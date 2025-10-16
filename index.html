@@ -1,42 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Forms 200</title>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+        <link rel="icon" href="data:," />
+        <link rel="stylesheet" href="css/reset.css" />
+        <link rel="stylesheet" href="css/universal.css" />
+        <link rel="stylesheet" href="css/index.css" />
+    </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test 409</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/universal.css">
-    <link rel="stylesheet" href="css/index.css">
-</head>
-
-<body>
-
-      <div class="loader-wrapper">
-        <div class="loader"></div>
-    </div>
-
-    <a href="#" id="reload-button" class="reload-button" title="Reload Page">
-        <i class="fa-solid fa-arrows-rotate"></i>
-    </a>
-
-    <main class="content">
-        <h1 class="h1Dark">Forms 200</h1>
-
-        <div class="random-image-container">
-            <img id="random-shutterstock-image" class="random-image" src="" alt="Random Shutterstock Image">
+    <body>
+        <div class="loader-wrapper">
+            <div class="loader"></div>
         </div>
 
-        
+        <a
+            href="#"
+            id="reload-button"
+            class="reload-button"
+            title="Reload Page"
+        >
+            <i class="fa-solid fa-arrows-rotate"></i>
+        </a>
 
-        <script type="module" src="./js/myfunctions.js"></script>
-        <script type="module" src="./js/color-class.js"></script>
-        <script type="module" src="./js/index.js"></script>
+        <main class="content">
+            <h1 class="h1Dark">Forms 200</h1>
 
-    </main>
+            <div class="random-image-container">
+                <img
+                    id="random-shutterstock-image"
+                    class="random-image"
+                    src=""
+                    alt="Random Shutterstock Image"
+                />
+            </div>            
+            
+            <br><br>
+            
+            <header>
+            
+                <h2> Personal Profile</h2>
+                <p> Update your information below:</p>
+          
+            <br><br>
+            <section class="flex-container h1Dark">
+            <form action="">
+                <input 
+                    type="text"
+                    id="textInput"
+                    placeholder="Type something..."
+                />
+            </form>
+        </section>
+  </header>
+            <br><br><br><br>
 
-</body>
-
+            <script type="module" src="./js/myfunctions.js"></script>
+            <script type="module" src="./js/color-class.js"></script>
+            <script type="module" src="./js/index.js"></script>
+        </main>
+    </body>
 </html>

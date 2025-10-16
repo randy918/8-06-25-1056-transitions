@@ -64,33 +64,67 @@
   --hadiannaOrangeFour: hsl(25, 63%, 60%);
   --hadiannaSalmonOne: hsl(8, 71%, 65%);
   --hadiannaSalmonFour: hsl(8, 100%, 73%);
+  --margin-bottom: 2vw;
+  --label-padding-right: 4vw;
+  --label-width: 20vw;
+  --widget-width: 90vw;
+  --border-radius: 2vw;
+  --main-padding: 6vw;
+  --input-text-size: 6vw;
 }
 
 @font-face {
   font-family: "bold";
-  src: url("../fonts/FiraSans-Black.ttf");
+  src: url("../fonts/WorkSans-Bold.ttf");
 }
+.bold {
+  font-family: "bold";
+}
+
+@font-face {
+  font-family: "mid";
+  src: url("../fonts/FiraSans-Light.ttf");
+}
+mid {
+  font-family: "mid";
+}
+
 @font-face {
   font-family: "light";
   src: url("../fonts/FiraSans-Light.ttf");
 }
+.light {
+  font-family: "light";
+}
+
 @font-face {
   font-family: "very-light";
   src: url("../fonts/IBMPlexMono-Thin.otf");
 }
+.very-light {
+  font-family: "very-light";
+}
+
 @font-face {
   font-family: "tall";
   src: url("../fonts/LeagueGothic-Regular-VariableFont_wdth.ttf");
 }
+.tall {
+  font-family: "tall";
+}
+
 @font-face {
   font-family: "anton";
   src: url("../fonts/Anton-Regular.ttf");
 }
-@font-face {
-  font-family: "bold-serif";
-  src: url("../fonts/EncodeSans_Expanded-ExtraBold.ttf");
+.anton {
+  font-family: "anton";
 }
+
 * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
   font-family: "bold";
   color: black;
   text-align: center;
@@ -99,20 +133,27 @@
 body {
   width: 100%;
   min-height: 100vh;
-  position: relative; /* Required for positioning the pseudo-element */
+  position: relative;
+  /* Required for positioning the pseudo-element */
 }
 
 /* This pseudo-element will hold and animate our gradient */
 body.animated-gradient::before {
   content: "";
-  position: fixed; /* Use fixed to position relative to the viewport */
-  width: 200vmax; /* Increased size for a larger safety margin */
-  height: 200vmax; /* Increased size for a larger safety margin */
+  position: fixed;
+  /* Use fixed to position relative to the viewport */
+  width: 200vmax;
+  /* Increased size for a larger safety margin */
+  height: 200vmax;
+  /* Increased size for a larger safety margin */
   top: 50%;
   left: 50%;
-  z-index: -1; /* Place it behind all other content */
-  background: var(--gradient); /* The gradient is set by JS */
-  animation: rotate-gradient 30s linear infinite; /* Adjust 30s to change speed */
+  z-index: -1;
+  /* Place it behind all other content */
+  background: var(--gradient);
+  /* The gradient is set by JS */
+  animation: rotate-gradient 30s linear infinite;
+  /* Adjust 30s to change speed */
 }
 
 @keyframes rotate-gradient {
@@ -127,6 +168,7 @@ h1 {
   font-family: "bold";
   font-size: 8vw;
   color: inherit;
+  letter-spacing: -0.35vw;
   margin-top: 6vw;
 }
 
@@ -165,7 +207,7 @@ p {
   font-family: "light";
   line-height: 1.1;
   font-size: 2vw;
-  color: var(--gray400);
+  color: var(--gray700);
 }
 
 .white {

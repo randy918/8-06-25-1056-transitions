@@ -8,7 +8,8 @@
 //$        NOTICE                                
 //-        NOTICE                                
 //* ████████████████████████████████████  ISOLATE
-//  ████████████████████████████████████  DEFAULT
+//  ████████████████████████████████████  FONT
+
 
 //<        SPINNER                                
 
@@ -23,17 +24,21 @@
   position: fixed;
   top: 0;
   left: 0;
-  background-color: #242f3f; /* A dark background */
+  background-color: #242f3f;
+  /* A dark background */
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 9999;
-  transition: opacity 0.5s ease-out; /* Add this for the fade-out effect */
+  transition: opacity 0.5s ease-out;
+  /* Add this for the fade-out effect */
 }
 
 .loader {
-  border: 8px solid #f3f3f3; /* Light grey circle */
-  border-top: 8px solid #3498db; /* Blue spinning part */
+  border: 8px solid #f3f3f3;
+  /* Light grey circle */
+  border-top: 8px solid #3498db;
+  /* Blue spinning part */
   border-radius: 50%;
   width: 60px;
   height: 60px;
@@ -41,112 +46,123 @@
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 //<        RELOAD BUTTON                                
 
 .reload-button {
-    position: fixed; /* Sticks to the viewport */
-    top: var(--distance-m);
-    left: 48vw;
-    z-index: 1000; /* Ensures it's on top of other content */
+  position: fixed;
+  /* Sticks to the viewport */
+  top: var(--distance-m);
+  left: 48vw;
+  z-index: 1000;
+  /* Ensures it's on top of other content */
 
-    width: 4vw;
-    height: 4vw;
-    background-color: rgba(255, 255, 255, 0.25);
-    backdrop-filter: blur(5px); /* Frosted glass effect */
-    border-radius: 50%; /* Makes it circular */
-    
-    display: grid;
-    place-items: center; /* Perfectly centers the icon */
-    
-    color: white;
-    font-size: var(--fontsize-m);
-    text-decoration: none;
-    transition: transform 0.2s ease-in-out, background-color 0.2s;
+  width: 4vw;
+  height: 4vw;
+  background-color: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(5px);
+  /* Frosted glass effect */
+  border-radius: 50%;
+  /* Makes it circular */
+
+  display: grid;
+  place-items: center;
+  /* Perfectly centers the icon */
+
+  color: white;
+  font-size: var(--fontsize-m);
+  text-decoration: none;
+  transition: transform 0.2s ease-in-out, background-color 0.2s;
 }
 
 .reload-button:hover {
-    transform: scale(1.1) rotate(90deg);
-    background-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.1) rotate(90deg);
+  background-color: rgba(255, 255, 255, 0.5);
 }
 
 //^        CONTAINER                                
 
 .container {
-    width: 20vw;
-    height: 10vw;
-    background-color: var(--theBackground);
-    // mix-blend-mode: screen;
+  width: 20vw;
+  height: 10vw;
+  background-color: var(--theBackground);
+  // mix-blend-mode: screen;
 
-    margin: 0 auto;
-    display: grid;
-    align-items: center;
-    justify-content: center;
-    // border-radius: var(--radius-s);
+  margin: 0 auto;
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  // border-radius: var(--radius-s);
 }
 
 //>        MISC                                 
 
 .dark2 {
-    font-family: "anton";
+  font-family: "anton";
 }
 
 //>        LARGER CONTAINERS                                
 
 .container__super {
-    width: var(--width-m);
-    margin: 0 auto;
+  width: var(--width-m);
+  margin: 0 auto;
 }
 
 .container__general {
-    display: flex;
-    justify-content: center;
-    align-content: center;
-    justify-items: start;
-    align-items: center;
-    border-radius: 5vw;
-    background-color: black;
-    // border-radius: var(--radius-m);
-    // padding: var(--padding-m);
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  justify-items: start;
+  align-items: center;
+  border-radius: 5vw;
+  background-color: black;
+  // border-radius: var(--radius-m);
+  // padding: var(--padding-m);
 
-&--title {
-    padding:  var(--padding-l);
-    padding-bottom:  var(--padding-m);
-}}
+  &--title {
+    padding: var(--padding-l);
+    padding-bottom: var(--padding-m);
+  }
+}
 
 
 //>        FLEX CONTAINER                                   
 
 .flex-container {
-    display: flex;
+  display: flex;
 
-    justify-content: center;
-    align-items: stretch;
-    align-content: stretch;
-    // background-color:  var(--theRed);
-    height: 100%;
-    padding:  var(--padding-l);
-    gap: 2vw;
+  justify-content: center;
+  align-items: stretch;
+  align-content: stretch;
+  // background-color:  var(--theRed);
+  height: 100%;
+  padding: var(--padding-l);
+  gap: 2vw;
 }
 
-.flex-container > div {
-min-width: 16vw;
+.flex-container>div {
+  min-width: 16vw;
 
-    background: #ffecb3;
-    border-radius: 5vw;
-    font-family: 'bold-serif';
-    font-size: 1vw;
-    padding:  var(--padding-m) var(--padding-m);
+  background: #ffecb3;
+  border-radius: 5vw;
+  font-family: 'bold-serif';
+  font-size: 1vw;
+  padding: var(--padding-m) var(--padding-m);
 }
 
 //^        TRANSITIONS                                
 
 /* Enable view transitions with one line */
 @view-transition {
-    navigation: auto;
+  navigation: auto;
 }
 
 /* Target the captured snapshots, not DOM elements */
@@ -161,4 +177,61 @@ min-width: 16vw;
 /* The magic: shared element morphing */
 .hero-image {
   view-transition-name: hero;
+}
+
+//<           RANDOM SHUTTERSTOCK IMAGE                    
+
+/* Random Shutterstock Image Styles */
+.random-image-container {
+  width: 90vw;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  margin: var(--distance-l) auto;
+  display: block;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.random-image {
+  width: 200%;
+  height: 200%;
+  object-fit: cover;
+  object-position: center center;
+  /* Will be randomized by JavaScript */
+  transition: transform 0.3s ease-in-out;
+}
+
+.random-image-container:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.random-image-container:hover .random-image {
+  transform: scale(1.02);
+}
+
+
+
+
+
+
+//<           FORM
+
+.h1Dark {
+  color: var(--h1-dark-color);
+}
+
+#textInput {
+  padding-left: 2vw;
+  width: 90vw;
+  border-radius: 2vw;
+  font-size: 6vw;
+  letter-spacing: -.33vw;
+  font-family: 'light';
+  text-align: left;
+
+  &::placeholder {
+    color: var(--h1-dark-color);
+    opacity: 0.5; // Optional: make the placeholder a bit lighter
+  }
 }

@@ -9,17 +9,21 @@
   position: fixed;
   top: 0;
   left: 0;
-  background-color: #242f3f; /* A dark background */
+  background-color: #242f3f;
+  /* A dark background */
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 9999;
-  transition: opacity 0.5s ease-out; /* Add this for the fade-out effect */
+  transition: opacity 0.5s ease-out;
+  /* Add this for the fade-out effect */
 }
 
 .loader {
-  border: 8px solid #f3f3f3; /* Light grey circle */
-  border-top: 8px solid #3498db; /* Blue spinning part */
+  border: 8px solid #f3f3f3;
+  /* Light grey circle */
+  border-top: 8px solid #3498db;
+  /* Blue spinning part */
   border-radius: 50%;
   width: 60px;
   height: 60px;
@@ -35,18 +39,23 @@
   }
 }
 .reload-button {
-  position: fixed; /* Sticks to the viewport */
+  position: fixed;
+  /* Sticks to the viewport */
   top: var(--distance-m);
   left: 48vw;
-  z-index: 1000; /* Ensures it's on top of other content */
+  z-index: 1000;
+  /* Ensures it's on top of other content */
   width: 4vw;
   height: 4vw;
   background-color: rgba(255, 255, 255, 0.25);
   -webkit-backdrop-filter: blur(5px);
-          backdrop-filter: blur(5px); /* Frosted glass effect */
-  border-radius: 50%; /* Makes it circular */
+          backdrop-filter: blur(5px);
+  /* Frosted glass effect */
+  border-radius: 50%;
+  /* Makes it circular */
   display: grid;
-  place-items: center; /* Perfectly centers the icon */
+  place-items: center;
+  /* Perfectly centers the icon */
   color: white;
   font-size: var(--fontsize-m);
   text-decoration: none;
@@ -131,7 +140,7 @@
 /* Random Shutterstock Image Styles */
 .random-image-container {
   width: 90vw;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16/9;
   border-radius: 20px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   margin: var(--distance-l) auto;
@@ -143,8 +152,11 @@
 .random-image {
   width: 200%;
   height: 200%;
-  object-fit: cover;
-  object-position: center center; /* Will be randomized by JavaScript */
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center center;
+     object-position: center center;
+  /* Will be randomized by JavaScript */
   transition: transform 0.3s ease-in-out;
 }
 
@@ -154,4 +166,26 @@
 
 .random-image-container:hover .random-image {
   transform: scale(1.02);
+}
+
+.h1Dark {
+  color: var(--h1-dark-color);
+}
+
+#textInput {
+  padding-left: 2vw;
+  width: 90vw;
+  border-radius: 2vw;
+  font-size: 6vw;
+  letter-spacing: -0.33vw;
+  font-family: "light";
+  text-align: left;
+}
+#textInput::-moz-placeholder {
+  color: var(--h1-dark-color);
+  opacity: 0.5;
+}
+#textInput::placeholder {
+  color: var(--h1-dark-color);
+  opacity: 0.5;
 }/*# sourceMappingURL=index.css.map */

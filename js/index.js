@@ -28,14 +28,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
   //>  ███████████████ OPEN WEATHER API d1a7fcdb2d6f38c6b216b37322444de9
 
-  function r(min, max) {
-    // 2.0, accepts single value for 1-x
-    if (max === undefined) {
-      max = min;
-      min = 1;
-    }
-    const randomNumber = min - 1 + Math.ceil(Math.random() * (max + 1 - min));
-    return randomNumber;
+  // Generates a random integer between min and max (inclusive)
+  function rInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  // Generates a random floating-point number between min and max
+  function rFloat(min, max) {
+    return Math.random() * (max - min) + min;
   }
 
   //>  ████████████████████████████████████  BRIGHT BACKGROUND
@@ -53,12 +53,12 @@ document.addEventListener("DOMContentLoaded", function () {
   //>  ████████████████████████████████████  BRIGHT BACKGROUND GRADIENT
 
   function getBrightRandomGradientRGB() {
-    const rrr1 = r(86, 255);
-    const ggg1 = r(86, 255);
-    const bbb1 = r(86, 255);
-    const rrr2 = r(46, 200);
-    const ggg2 = r(46, 200);
-    const bbb2 = r(46, 200);
+    const rrr1 = rInt(86, 255);
+    const ggg1 = rInt(86, 255);
+    const bbb1 = rInt(86, 255);
+    const rrr2 = rInt(46, 200);
+    const ggg2 = rInt(46, 200);
+    const bbb2 = rInt(46, 200);
     const rgbColor1 = `rgb(${rrr1}, ${ggg1}, ${bbb1})`;
     const rgbColor2 = `rgb(${rrr2}, ${ggg2}, ${bbb2})`;
     return [rgbColor1, rgbColor2];
@@ -95,9 +95,9 @@ document.addEventListener("DOMContentLoaded", function () {
   // });
   //>  ████████████████████████████████████  LIGHT TITLE
   function getLightTitleRGB() {
-    const rrrl = r(86, 255);
-    const gggl = r(86, 255);
-    const bbbl = r(86, 255);
+    const rrrl = rInt(86, 255);
+    const gggl = rInt(86, 255);
+    const bbbl = rInt(86, 255);
     const rgbColorl = `rgb(${rrrl}, ${gggl}, ${bbbl})`;
     return rgbColorl;
   }
@@ -185,12 +185,12 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
 
     // Select a random image
-    const randomIndex = r(0, shutterstockImages.length - 1);
+    const randomIndex = rInt(0, shutterstockImages.length - 1);
     const randomImage = shutterstockImages[randomIndex];
     
     // Generate random position for the 200% closeup
-    const randomX = r(0, 100); // Random X position from 0% to 100%
-    const randomY = r(0, 100); // Random Y position from 0% to 100%
+    const randomX = rFloat(0, 100); // Random X position from 0% to 100%
+    const randomY = rFloat(0, 100); // Random Y position from 0% to 100%
     
     // Set the image source and random position
     const imageElement = document.getElementById('random-shutterstock-image');
