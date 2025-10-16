@@ -108,4 +108,39 @@
   font-family: "bold-serif";
   font-size: 1vw;
   padding: var(--padding-m) var(--padding-m);
+}
+
+/* Enable view transitions with one line */
+@view-transition {
+  navigation: auto;
+}
+/* Target the captured snapshots, not DOM elements */
+::view-transition-old(root) {
+  animation: 300ms ease-out both fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 300ms ease-in both fade-in;
+}
+
+/* The magic: shared element morphing */
+.hero-image {
+  view-transition-name: hero;
+}
+
+/* Random Shutterstock Image Styles */
+.random-image {
+  width: 90vw;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  margin: var(--distance-l) auto;
+  display: block;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.random-image:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
 }/*# sourceMappingURL=index.css.map */

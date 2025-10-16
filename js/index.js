@@ -15,6 +15,15 @@ document.addEventListener("DOMContentLoaded", function () {
     loader.style.display = "none";
   });
 
+  //>  ████████████████████████████████████  RELOAD BUTTON
+  const reloadButton = document.getElementById("reload-button");
+  if (reloadButton) {
+    reloadButton.addEventListener("click", function (event) {
+      event.preventDefault(); // Prevent the link from navigating
+      location.reload();
+    });
+  }
+
   document.body.style.backgroundColor = "green";
 
   //>  ███████████████ OPEN WEATHER API d1a7fcdb2d6f38c6b216b37322444de9
@@ -103,6 +112,92 @@ document.addEventListener("DOMContentLoaded", function () {
   //_ ████████████████████████████████████  DATA STRUCTURES
 
   //_ ████████████████████████████████████  DATA STRUCTURES
+
+  //>  ████████████████████████████████████  RANDOM SHUTTERSTOCK IMAGE
+
+  function setRandomShutterstockImage() {
+    // Array of all Shutterstock images in the img folder
+    const shutterstockImages = [
+      'ashutterstock_2260187227.jpg',
+      'ashutterstock_2290464509.jpg',
+      'ashutterstock_2308412739.jpg',
+      'ashutterstock_2325872667.jpg',
+      'ashutterstock_2402783767.jpg',
+      'b-shutterstock_1170133681.jpg',
+      'b-shutterstock_1187026039.jpg',
+      'b-shutterstock_1213704172.jpg',
+      'b-shutterstock_1635456325.jpg',
+      'b-shutterstock_2471994405.jpg',
+      'b-shutterstock_2472216723.jpg',
+      'b-shutterstock_60396709.jpg',
+      'b-shutterstock_659478856.jpg',
+      'b-shutterstock_734659807.jpg',
+      'b-shutterstock_734659816.jpg',
+      'b-shutterstock_771556573.jpg',
+      'b-shutterstock_775412791.jpg',
+      'b-shutterstock_862659.jpg',
+      'c-shutterstock_1097911601.jpg',
+      'c-shutterstock_1151947640.jpg',
+      'c-shutterstock_1187026039.jpg',
+      'c-shutterstock_1218431326.jpg',
+      'c-shutterstock_13071313.jpg',
+      'c-shutterstock_2026683713.jpg',
+      'c-shutterstock_2076944065.jpg',
+      'c-shutterstock_2307335629.jpg',
+      'c-shutterstock_478433302.jpg',
+      'c-shutterstock_787967179.jpg',
+      'c-shutterstock_862658.jpg',
+      'shutterstock_1008812092.jpg',
+      'shutterstock_1153028378.jpg',
+      'shutterstock_1155091171.jpg',
+      'shutterstock_1172281516.jpg',
+      'shutterstock_1195451770.jpg',
+      'shutterstock_1813718341.jpg',
+      'shutterstock_1821355691.jpg',
+      'shutterstock_1883018371.jpg',
+      'shutterstock_1908438040.jpg',
+      'shutterstock_2023619090.jpg',
+      'shutterstock_2024445242.jpg',
+      'shutterstock_2166884119.jpg',
+      'shutterstock_2182746143.jpg',
+      'shutterstock_2193366901.jpg',
+      'shutterstock_2194306323.jpg',
+      'shutterstock_2195263755.jpg',
+      'shutterstock_2243043999.jpg',
+      'shutterstock_2260187227.jpg',
+      'shutterstock_2272269211.jpg',
+      'shutterstock_2274444143.jpg',
+      'shutterstock_2284959069.jpg',
+      'shutterstock_2290464509.jpg',
+      'shutterstock_2290721027.jpg',
+      'shutterstock_2304632449.jpg',
+      'shutterstock_2308412739.jpg',
+      'shutterstock_2325872667.jpg',
+      'shutterstock_2334101807.jpg',
+      'shutterstock_2393000671.jpg',
+      'shutterstock_2402783767.jpg',
+      'shutterstock_2458110853.jpg',
+      'shutterstock_2478114439.jpg',
+      'shutterstock_2530746385.jpg',
+      'shutterstock_2530746401.jpg',
+      'shutterstock_2662530617.jpg',
+      'shutterstock_447940117.jpg'
+    ];
+
+    // Select a random image
+    const randomIndex = r(0, shutterstockImages.length - 1);
+    const randomImage = shutterstockImages[randomIndex];
+    
+    // Set the image source
+    const imageElement = document.getElementById('random-shutterstock-image');
+    if (imageElement) {
+      imageElement.src = `img/${randomImage}`;
+      imageElement.alt = `Random Shutterstock Image: ${randomImage}`;
+    }
+  }
+
+  // Call the function to set the random image
+  setRandomShutterstockImage();
 
   //>  ████████████████████████████████████  GENERAL PROGRAM
 

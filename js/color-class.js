@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     });
                     break;
 
-                case "text":
+                case "content":
                     this.elements.forEach((element) => {
                         element.textContent = this.rgbColorCSS;
                     });
@@ -84,6 +84,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 case "background":
                     this.elements.forEach((element) => {
                         element.style.backgroundColor = this.rgbColorCSS;
+                    });
+                    break;
+
+                case "text":
+                    this.elements.forEach((element) => {
+                        element.style.color = this.rgbColorCSS;
                     });
                     break;
 
@@ -222,7 +228,7 @@ document.addEventListener("DOMContentLoaded", function () {
             this.assignRGBWords();
         }
 
-        //^        MAIN METHODS___________________________
+        //^        MAIN METHODS_____________________
         //<        TEST67 BRIGHT_______________
 
         bright() {
@@ -236,37 +242,17 @@ document.addEventListener("DOMContentLoaded", function () {
         //<        TEST67 DARKER_______________
 
         darker() {
-        this.hHSL = random(0, 360);
-        this.sHSL = random(80, 100);
-        this.lHSL = random(20, 40);
-            this.assignHSLWords();
+            this.rRGB = random(0, 255);
+            this.gRGB = random(0, 100);
+            this.bRGB = random(0, 100);
+            this.assignRGBWords();
             this.assignCSSHTML();
-            return this.hslColorCSS;
-        // const h1Dark = `hsl(${h}, ${s}%, ${l}%)`;
-        // console.log(h1Dark);
-        // const h1Elements5 = document.querySelectorAll(".h1Dark");
-        // h1Elements5.forEach((h2) => {
-        //     h2.style.color = h1Dark;
-    }
-    
-    //<        TEST68 VIVID___________________________
+            return this.rgbColorCSS;
+        }
 
-    vivid() {
-        this.hHSL = random(0, 360);
-        this.sHSL = random(80, 100);
-        this.lHSL = random(40, 60);
+        //<        TEST68 VIVID______________________
 
-        this.hslToRGB();
-        this.assignRGBWords();
-        this.assignCSSHTML();
-        return this.rgbColorCSS;
-    }
-
-        //<        TEST69 VIVID TO EACH_________________
-
-        vividMulti() {
-
-            for (let i = 0; i < this.amt; i++) {
+        vivid() {
             this.hHSL = random(0, 360);
             this.sHSL = random(80, 100);
             this.lHSL = random(40, 60);
@@ -274,14 +260,28 @@ document.addEventListener("DOMContentLoaded", function () {
             this.hslToRGB();
             this.assignRGBWords();
             this.assignCSSHTML();
+            return this.rgbColorCSS;
+        }
+
+        //<        TEST69 VIVID TO EACH______________
+
+        vividMulti() {
+            for (let i = 0; i < this.amt; i++) {
+                this.hHSL = random(0, 360);
+                this.sHSL = random(80, 100);
+                this.lHSL = random(40, 60);
+
+                this.hslToRGB();
+                this.assignRGBWords();
+                this.assignCSSHTML();
+            }
         }
     }
-    }
-    
+
     //<?       SCREEN USE_____________________________
     //<        TEST67 BRIGHT__________________________
 
-    // "text" "background" "contrast" or "both"
+    // "content" "color" "background" "contrast" or "both"
     const mycolor = new Color("test67", "contrast", 1);
     mycolor.bright();
 
@@ -298,12 +298,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     //<        TEST69 MULTI VIVID______________________
 
-    const mycolor3 = new Color("test69", "contrast");
+    const mycolor3 = new Color("test69", "contrast", 1);
     mycolor3.vividMulti();
-
 
     //<        TEST h1Dark______________________
 
-    const mycolor5 = new Color("h1Dark", "both", 1);
-    mycolor5.vividMulti();
+    const mycolor5 = new Color("h1Dark", "text", 1);
+    mycolor5.darker();
 });

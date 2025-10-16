@@ -141,3 +141,24 @@ min-width: 16vw;
     font-size: 1vw;
     padding:  var(--padding-m) var(--padding-m);
 }
+
+//^        TRANSITIONS                                
+
+/* Enable view transitions with one line */
+@view-transition {
+    navigation: auto;
+}
+
+/* Target the captured snapshots, not DOM elements */
+::view-transition-old(root) {
+  animation: 300ms ease-out both fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 300ms ease-in both fade-in;
+}
+
+/* The magic: shared element morphing */
+.hero-image {
+  view-transition-name: hero;
+}
